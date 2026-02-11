@@ -209,6 +209,10 @@ Titles are converted to safe filenames:
 - Go 1.21 or later
 - Pinboard account with API access
 
+## AI Notice
+
+Written using Opencode + Kimi K2.5 Free
+
 ## License
 
 MIT
