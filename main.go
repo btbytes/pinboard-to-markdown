@@ -60,8 +60,17 @@ type LockFile struct {
 
 func main() {
 	var fromDate, outputDir string
+
+	// Set default bookmarks directory to $HOME/pinboard-bookmarks
+	homeDir, err := os.UserHomeDir()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error getting home directory: %v\n", err)
+		os.Exit(1)
+	}
+	defaultOutputDir := filepath.Join(homeDir, "pinboard-bookmarks")
+
 	flag.StringVar(&fromDate, "from", "", "Date to fetch bookmarks from (YYYY-MM-DD)")
-	flag.StringVar(&outputDir, "output", "./bookmarks", "Output directory for markdown files")
+	flag.StringVar(&outputDir, "output", defaultOutputDir, "Output directory for markdown files")
 	flag.Parse()
 
 	token := os.Getenv("PINBOARD_TOKEN")
